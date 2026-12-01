@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>상담 리뷰 체크리스트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 가이드북 p.11 종이 양식 그대로 — 차분한 실무 서식
+   IDEA: 인쇄된 상담 리뷰 체크리스트를 화면에서 그대로 채우는 것
+   PICTURE: 양식 자체 (빨강·주황·파랑 원칙 띠, STEP 라벨, 좌우 요인 패널)
+   COLOUR and TYPE: #111 / 한샘 레드 #e2231a / 주황 #f39a1e / 파랑 #1d35c4 / 회색 #9a9a9a, Noto Sans KR 500·700
+   LAYOUT: A4 비율 한 장, 좁은 화면에서는 칸이 세로로 쌓임 */
+:root{color-scheme:light;--ink:#111;--red:#e2231a;--org:#f39a1e;--blue:#1d35c4;--gray:#9a9a9a;--soft:#f5f5f5;--line:#d9d9d9;--mut:#646464;--faint:#9a9a9a;--brick:#b0412e}
+*{box-sizing:border-box;min-width:0}
+html,body{background:#fff}
+body{margin:0;color:var(--ink);font:500 15px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.page{max-width:820px;margin:0 auto;padding:40px max(5vw,16px) 130px}
+input,textarea{font:inherit;color:var(--ink)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.logo i{display:inline-flex;gap:3px;align-items:center}
+.logo i b{display:block;height:14px;width:3px;background:var(--red)}
+.logo i b:nth-child(2){width:10px;height:3px;background:var(--org)}
+.logo i b:nth-child(3){background:var(--blue)}
+.pkg{border:1.5px solid var(--ink);padding:3px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+h1{font-size:clamp(32px,7vw,46px);line-height:1.1;font-weight:700;margin:22px 0 12px;letter-spacing:-.02em}
+.lede{margin:0 0 20px;color:#333;font-size:15px;line-height:1.7}
+
+.prin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.prin div{padding:12px 0 12px;border-bottom:6px solid var(--red)}
+.prin div:nth-child(2){border-color:var(--org)}.prin div:nth-child(3){border-color:var(--blue)}
+.prin small{display:block;color:var(--mut);font-size:12px}
+.prin b{font-size:15px}
+
+.meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1.5px solid var(--ink);margin:16px 0 18px}
+.meta>div{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;padding:8px 12px;min-height:48px;border-bottom:1px solid var(--line)}
+.meta>div:nth-child(odd){border-right:1px solid var(--line)}
+.meta>div:nth-last-child(-n+2){border-bottom:0}
+.meta .k{color:#333;min-width:5.5em}
+.line-in{border:0;border-bottom:1px solid transparent;background:transparent;padding:4px 2px;min-height:36px;font-size:16px;flex:1;min-width:8em}
+.line-in:hover,.line-in:focus{border-bottom-color:var(--line);outline:0}
+input[type=date].line-in{flex:0 1 auto;min-width:0}
+
+.ck{display:inline-flex;align-items:center;gap:6px;min-height:40px;cursor:pointer;user-select:none;font-size:14px;color:#222;background:none;border:0;padding:0 2px;font:inherit}
+.ck::before{content:"";width:15px;height:15px;border:1.5px solid var(--ink);flex:none;background:#fff center/11px no-repeat}
+.ck[aria-pressed=true]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2 5 9 10.2 3' fill='none' stroke='%23e2231a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.ck[aria-pressed=true]{color:var(--ink);font-weight:700}
+
+.step{display:flex;align-items:center;gap:12px;margin:26px 0 8px;flex-wrap:wrap}
+.step .tag{background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:4px 9px;letter-spacing:.02em}
+.step.s2 .tag{background:var(--org)}.step.s3 .tag{background:var(--blue)}
+.step h2{font-size:18px;margin:0;font-weight:700;flex:1}
+.step span{font-size:13px;color:#333}
+
+.rows{border-top:2px solid var(--ink)}
+.r{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:6px 0;min-height:48px}
+.r>.k{color:#222}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.flow em{font-style:normal;color:var(--faint)}
+.flow button{position:relative;border:1.5px solid var(--ink);background:#fff;font:inherit;font-size:13px;padding:3px 9px;min-height:32px;cursor:pointer}
+.flow button[aria-pressed=true]::after{content:"";position:absolute;inset:-7px -9px;border:2px solid var(--red);border-radius:50%;pointer-events:none}
+.flow button.past{background:var(--soft)}
+.flow .hint{font-size:12px;color:var(--faint)}
+.inl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.num{width:3.2em;text-align:center;border:0;border-bottom:1px solid var(--line);font-size:16px;padding:4px 0;min-height:36px;background:transparent}
+.dot{resize:none;overflow:hidden;line-height:1.5;display:block;border:0;border-bottom:1px dotted var(--faint);background:transparent;width:100%;min-height:38px;font-size:16px;padding:4px 2px}
+.dot::placeholder,.why::placeholder,textarea::placeholder{color:var(--faint)}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pan{border:1px solid var(--line)}
+.pan header{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--gray);color:#fff;padding:9px 12px}
+.pan header b{font-size:15px}.pan header small{font-size:12px;opacity:.95}
+.pan.in header{background:var(--org)}
+.fac{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 8px;padding:6px 10px;border-top:1px solid var(--line)}
+.fac .why{grid-column:1/-1}
+.pan header+.fac{border-top:0}
+.fac .nm{font-weight:500;font-size:14px}
+.why{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--faint)}
+.why input{border:0;border-bottom:1px solid transparent;background:transparent;font-size:16px;padding:2px;min-height:30px;flex:1;width:100%}
+.why input:focus{border-bottom-color:var(--line);outline:0}
+.fac .ops{display:flex;gap:8px;flex:none}
+.fac.on{background:#fffaf2}.pan.ex .fac.on{background:#fafafa}
+.fac.on .nm{font-weight:700}
+
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.q{background:var(--soft);padding:12px 12px 6px}
+.q small{display:block;color:var(--brick);font-size:13px;margin-bottom:4px}
+.q p{margin:0 0 6px;font-size:14px;line-height:1.55}
+.q .ops{display:flex;flex-wrap:wrap;gap:0 10px}
+
+.sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1.5px solid var(--ink)}
+.sum>div{padding:12px}
+.sum>div+div{border-left:1px solid var(--line)}
+.sum b{display:block;font-size:14px;margin-bottom:4px}
+.sum textarea{width:100%;border:0;resize:vertical;min-height:84px;font-size:16px;line-height:1.55;padding:0;background:transparent}
+.sum textarea:focus{outline:0}
+
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;border-top:1px solid var(--line);margin-top:22px;padding-top:12px;font-size:12px;color:var(--mut)}
+
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom));z-index:9}
+.bar div{max-width:820px;margin:0 auto;display:flex;gap:8px}
+.bar button{min-height:46px;padding:0 14px;font:inherit;font-weight:700;font-size:15px;border:1.5px solid var(--ink);background:#fff;cursor:pointer}
+.bar #demo{flex:2;background:var(--red);border-color:var(--red);color:#fff}
+.bar #save{flex:1;background:var(--ink);color:#fff}
+#toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,16px);opacity:0;background:var(--ink);color:#fff;padding:11px 16px;font-size:14px;transition:.3s;pointer-events:none;max-width:92vw;text-align:center;z-index:10}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:640px){
+  .page{padding-top:28px}
+  .prin b{font-size:13px}
+  .meta,.two,.qs,.sum{grid-template-columns:minmax(0,1fr)}
+  .meta>div:nth-child(odd){border-right:0}
+  .meta>div:nth-last-child(2){border-bottom:1px solid var(--line)}
+  .sum>div+div{border-left:0;border-top:1px solid var(--line)}
+  .r{grid-template-columns:minmax(0,1fr);gap:2px;padding:8px 0}
+  .r>.k{font-size:13px;color:var(--mut)}
+  .step span{flex-basis:100%;margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<form class="page" id="f" autocomplete="off">
+  <div class="top">
+    <div class="logo"><i><b></b><b></b><b></b></i>한샘리하우스 디자인 누리 대리점</div>
+    <div class="pkg">관리 패키지 01</div>
+  </div>
+  <h1>상담 리뷰 체크리스트</h1>
+  <p class="lede">격주로 상담 1건을 골라 멘토 또는 대리점주와 함께 돌아봅니다.<br>계약 여부와 관계없이, 결과에 영향을 준 요인을 넓게 보기 위한 기록입니다.</p>
+
+  <div class="prin">
+    <div><small>원칙 1</small><b>누구 탓도 아닌 기록</b></div>
+    <div><small>원칙 2</small><b>사실 먼저, 해석은 나중</b></div>
+    <div><small>원칙 3</small><b>외부와 내부를 함께</b></div>
+  </div>
+
+  <div class="meta">
+    <div><span class="k">작성일</span><input type="date" class="line-in" id="date" aria-label="작성일"></div>
+    <div><span class="k">영업사원</span><input type="text" class="line-in" id="name" aria-label="영업사원"></div>
+    <div><span class="k">함께 본 사람</span><span class="one" data-g="with"><button type="button" class="ck" data-v="멘토">멘토</button> <button type="button" class="ck" data-v="대리점주">대리점주</button></span></div>
+    <div><span class="k">상담 결과</span><span class="one" data-g="result"><button type="button" class="ck" data-v="계약">계약</button> <button type="button" class="ck" data-v="진행 중">진행 중</button> <button type="button" class="ck" data-v="미계약">미계약</button></span></div>
+  </div>
+
+  <div class="step"><b class="tag">STEP 1</b><h2>계약과 관련된 사실 기록</h2><span>혼자 먼저 작성 · 5분</span></div>
+  <div class="rows">
+    <div class="r"><span class="k">진행 단계</span><div class="flow" id="flow"></div></div>
+    <div class="r"><span class="k">견적 제출일</span><div><input type="date" class="line-in" id="qdate" aria-label="견적 제출일"></div></div>
+    <div class="r"><span class="k">후속 연락</span><div class="inl">총 <input type="number" min="0" inputmode="numeric" class="num" id="cnt" aria-label="후속 연락 횟수"> 회 <span>(마지막 연락일</span><input type="date" class="line-in" id="ldate" aria-label="마지막 연락일"><span>)</span></div></div>
+    <div class="r"><span class="k">고객이 한 말</span><textarea class="dot" id="said" rows="1" placeholder="들은 그대로" aria-label="고객이 한 말"></textarea></div>
+    <div class="r"><span class="k">함께 볼 자료</span><div class="inl" id="mats"></div></div>
+  </div>
+
+  <div class="step s2"><b class="tag">STEP 2</b><h2>결과에 영향을 준 요인 검토</h2><span>멘토·대리점주와 함께 · 10분</span></div>
+  <div class="two">
+    <div class="pan ex"><header><b>외부요인</b><small>해당하면 ✓ · 근거 한 줄</small></header><div id="ext"></div></div>
+    <div class="pan in"><header><b>상담 과정의 내부요인</b><small>잘됨 / 아쉬움</small></header><div id="int"></div></div>
+  </div>
+
+  <div class="step s3"><b class="tag">STEP 3</b><h2>근거 확인 질문</h2><span>한쪽으로 결론 내리기 전에</span></div>
+  <div class="qs" id="qs"></div>
+
+  <div class="step"><b class="tag">STEP 4</b><h2>함께 정리하기</h2></div>
+  <div class="sum">
+    <div><b>영업사원이 정리한 결과 요인</b><textarea id="sum" placeholder="외부요인과 내부요인을 함께 적어 주세요"></textarea></div>
+    <div><b>멘토·대리점주 의견</b><textarea id="mentor" placeholder="본 자료를 바탕으로, 판정 대신 관찰한 점을"></textarea></div>
+  </div>
+
+  <div class="foot"><span>이 기록은 인사 평가에 쓰지 않으며, 멘토링 지원과 피드백에만 활용합니다.</span><span>과제 제안용 시안 · 한샘 공식 자료 아님</span></div>
+</form>
+
+<div class="bar"><div><button type="button" id="demo">예시 상담으로 채우기</button><button type="button" id="reset">초기화</button><button type="button" id="save">저장</button></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const EXT=[['budget','고객 예산'],['comp','경쟁 업체'],['situ','고객 사정(일정·가족 의견 등)'],['etcE','기타']];
+const INT=[['needs','니즈 파악'],['quote','견적 설명'],['fol','후속 연락'],['etcI','기타']];
+const STAGES=['상담','실측','설계 제안','견적 제출','계약'];
+const MATS=['견적서','설계안','고객 메시지','기타'];
+const QS=[['q1','다른 상담과 비교','비슷한 조건의 다른 상담에서도 같은 결과였나요?'],['q2','동료와 비교','같은 조건에서 동료나 시뮬레이션에서는 다른 결과가 있었나요?'],['q3','반복 여부','같은 단계에서 비슷한 일이 반복되고 있나요?']];
+const ck=(v,l)=>`<button type="button" class="ck" aria-pressed="false" data-v="${v}">${l||v}</button>`;
+const why='<label class="why">근거: <input type="text" aria-label="근거"></label>';
+
+$('#flow').innerHTML=STAGES.map((s,i)=>`${i?'<em>→</em>':''}<button type="button" aria-pressed="false" data-s="${i}">${s}</button>`).join('')+'<span class="hint">도달한 단계에 ○</span>';
+$('#mats').innerHTML=MATS.map(m=>ck(m)).join('');
+$('#ext').innerHTML=EXT.map(([k,n])=>`<div class="fac" data-k="${k}"><b class="nm">${n}</b><div class="ops multi">${ck('on','<span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">해당</span>')}</div>${why}</div>`).join('');
+$('#int').innerHTML=INT.map(([k,n])=>`<div class="fac" data-k="${k}"><b class="nm">${n}</b><div class="ops one" data-g="ev-${k}">${ck('잘됨')}${ck('아쉬움')}</div>${why}</div>`).join('');
+$('#qs').innerHTML=QS.map(([k,t,d])=>`<div class="q"><small>${t}</small><p>${d}</p><div class="ops one" data-g="${k}">${ck('예')}${ck('아니오')}${ck('모름')}</div></div>`).join('');
+
+const mark=f=>{if(!f)return;f.classList.toggle('on',!!f.querySelector('.ck[aria-pressed=true]'))};
+const setStage=i=>$$('#flow button').forEach((b,j)=>{b.setAttribute('aria-pressed',j===i);b.classList.toggle('past',i>=0&&j<i)});
+const pick=(g,v)=>{const el=$(`.one[data-g="${g}"]`);if(!el)return;el.querySelectorAll('.ck').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));mark(el.closest('.fac'))};
+
+document.addEventListener('click',e=>{
+  const st=e.target.closest('#flow button');
+  if(st){const on=st.getAttribute('aria-pressed')==='true';setStage(on?-1:+st.dataset.s);return}
+  const b=e.target.closest('.ck');if(!b)return;
+  const one=b.closest('.one'),on=b.getAttribute('aria-pressed')==='true';
+  if(one)one.querySelectorAll('.ck').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed',String(!on));
+  mark(b.closest('.fac'));
+});
+$('#f').addEventListener('submit',e=>e.preventDefault());
+const grow=()=>{const t=$('#said');t.style.height='auto';t.style.height=t.scrollHeight+'px'};
+$('#said').addEventListener('input',grow);
+
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('show'),2400)};
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const setFac=(k,why,v)=>{const f=$(`.fac[data-k="${k}"]`);f.querySelector('.why input').value=why;if(v)pick('ev-'+k,v);else{f.querySelector('.ck').setAttribute('aria-pressed','true');mark(f)}};
+
+function reset(){
+  $('#f').reset();$('#said').style.height='';$$('.ck').forEach(b=>b.setAttribute('aria-pressed','false'));
+  $$('.fac').forEach(f=>f.classList.remove('on'));setStage(-1);$('#date').value=today();
+}
+$('#reset').onclick=()=>{reset();scrollTo({top:0,behavior:'smooth'});toast('새 기록을 시작해요')};
+$('#save').onclick=()=>toast('기록을 저장했어요 · 시연용 화면이라 실제 저장은 되지 않아요');
+$('#demo').onclick=()=>{
+  reset();
+  $('#name').value='김누리';pick('with','멘토');pick('result','미계약');setStage(3);
+  $('#qdate').value='2026-11-18';$('#cnt').value=2;$('#ldate').value='2026-11-25';
+  $('#said').value='"다른 업체는 더 저렴하게 해 준다던데요. 생각해 보고 연락드릴게요."';
+  $$('#mats .ck').forEach(b=>b.setAttribute('aria-pressed',String(['견적서','설계안'].includes(b.dataset.v))));
+  setFac('budget','2,500만 원 안팎, 넘기면 부담스럽다고 함');
+  setFac('comp','타 업체가 더 저렴하다고 언급(금액은 모름)');
+  setFac('needs','시공 기간 걱정을 먼저 확인하지 않음','아쉬움');
+  setFac('quote','가격 차이를 할인 제안으로만 대응함','아쉬움');
+  setFac('fol','견적 제출 후 일주일 안에 2회 연락','잘됨');
+  pick('q1','아니오');pick('q2','예');pick('q3','예');
+  $('#sum').value='고객 예산과 경쟁 업체 견적이 영향을 줬지만, 가격 차이를 항목별로 설명하지 못했고 시공 기간 우려를 먼저 묻지 않은 점도 결과에 영향을 줬다.';
+  $('#mentor').value='시뮬레이션에서 고객 반응을 바꾼 항목별 가격 설명(자재·시공 관리·A/S)과 예산 안 대안 2가지 제시를 다음 상담에서 써 보기.';
+  grow();toast('예시 상담을 불러왔어요');
+};
+reset();
+}
+</script>
+</body>
+</html>
